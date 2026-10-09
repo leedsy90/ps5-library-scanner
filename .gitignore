@@ -1,0 +1,6 @@
+build/
+dist/
+installer/
+*.spec
+app.ico
+__pycache__/
