@@ -12,7 +12,13 @@ AppId={{7C3E2B91-5A4D-4F0E-9B6A-2D8C1F4E7A35}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher={#AppName}
-DefaultDirName={autopf}\{#AppName}
+; Installed under C:\dev because Defender for Business ASR rule 01443614 (block executables
+; without prevalence/age/trusted-list, in block mode since 2026-11-25) blocks self-built unsigned
+; exes everywhere else, Program Files included. C:\dev is an ASR path exclusion.
+DefaultDirName=C:\dev\_apps\{#AppName}
+; One-off for the move: Inno otherwise reuses the old install path for an upgrade, which would
+; silently put it back somewhere blocked. The old install must be uninstalled once.
+UsePreviousAppDir=no
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 ; Installs for the current user without an admin prompt; the user can choose "all users" instead.
